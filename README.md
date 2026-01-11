@@ -1,297 +1,337 @@
-# 📘 Modul 2 – Variabel & Tipe Data PHP
+# 📘 Modul 3 – Percabangan & Loop PHP
 
 **🎯 Tujuan Pembelajaran**
 Setelah modul ini, siswa mampu:
 
-- Memahami konsep variabel di PHP
-- Menggunakan berbagai tipe data dasar
-- Melakukan operasi perhitungan
-- Melakukan debugging sederhana dengan `var_dump()`
-- Membuat program **perhitungan & biodata**
+- Mengambil keputusan menggunakan percabangan
+- Menggunakan operator perbandingan & logika
+- Mengulang proses dengan berbagai jenis loop
+- Mengolah data array menggunakan perulangan
 
-## 1️⃣ Konsep Variabel di PHP (`$nama`)
+## 1️⃣ Percabangan (Conditional Statement)
 
-**Apa itu variabel?**
-Variabel adalah **wadah untuk menyimpan data** yang nilainya bisa berubah.
-📌 Di PHP, **SEMUA variabel diawali tanda** `$`
+Percabangan digunakan saat program **harus memilih satu kondisi**.
 
-**Contoh Variabel:**
+### 🔹 `if`
+
+**Konsep**
+Kode dijalankan **jika kondisi bernilai true**.
+
+```php
+if (kondisi) {
+    // kode dijalankan jika true
+}
+```
+
+**🔧 Praktik 1 – if**
 
 ```php
 <?php
-$nama = "Andi";
-$umur = 22;
+$nilai = 80;
+
+if ($nilai >= 75) {
+    echo "Anda lulus";
+}
 ```
 
-**🔧 Praktik 1 – Variabel Dasar**
-Buat file `variabel.php`:
+### 🔹 `if else`
+
+**Konsep**
+Jika kondisi `if` salah, maka `else` dijalankan.
+
+```php
+if (kondisi) {
+    // true
+} else {
+    // false
+}
+```
+
+**🔧 Praktik 2 – if else**
 
 ```php
 <?php
-$pesan = "Belajar PHP itu seru";
-echo $pesan;
+$nilai = 60;
+
+if ($nilai >= 75) {
+    echo "Anda lulus";
+} else {
+    echo "Anda tidak lulus";
+}
 ```
 
-## 2️⃣ Aturan Penamaan Variabel
+### 🔹 `elseif`
 
-**Aturan wajib:**
-
-- ✔ Diawali `$`
-- ✔ Tidak boleh diawali angka
-- ✔ Tidak boleh ada spasi
-- ✔ Case-sensitive (`$nama` ≠ `$Nama`)
-
-**Contoh benar:**
+Konsep
+Digunakan jika **banyak kondisi**.
 
 ```php
-$nama;
-$umur;
-$totalBelanja;
+if (kondisi1) {
+    aksi 1
+} elseif (kondisi2) {
+    aksi 2
+} else {
+    aksi 3
+}
 ```
 
-**Contoh salah ❌:**
-
-```php
-$1nama;
-$nama saya;
-```
-
-**🔧 Praktik 2 – Penamaan Variabel**
+**🔧 Praktik 3 – elseif**
 
 ```php
 <?php
-$namaLengkap = "Budi Santoso";
-$umurSekarang = 22;
-echo $namaLengkap;
+$nilai = 85;
+
+if ($nilai >= 85) {
+    echo "Nilai A";
+} elseif ($nilai >= 75) {
+    echo "Nilai B";
+} else {
+    echo "Nilai C";
+}
 ```
 
-## 3️⃣ Assignment (`=`)
+### 🔹 `switch`
 
-**Apa itu assignment?**
-Assignment adalah **memberi nilai ke variabel** menggunakan operator `=`.
-📌 Dibaca: “diisi dengan”
-
-**Contoh:**
+**Konsep**
+Digunakan jika **pilihan berdasarkan nilai tertentu**.
 
 ```php
-$nilai = 90;
+switch ($variabel) {
+    case nilai1:
+        break;
+    case nilai2:
+        break;
+    default:
+}
 ```
 
-**🔧 Praktik 3 – Assignment**
-
-```php
-<?php
-$angka = 10;
-$angka = 20; // nilai berubah
-echo $angka;
-```
-
-## 4️⃣ Tipe Data Dasar PHP
-
-**🔤 String**
-Digunakan untuk **teks**
-
-```php
-$nama = "Andi";
-```
-
-🔧 **Praktik – String**
+**🔧 Praktik 4 – switch**
 
 ```php
 <?php
-$kalimat = "Saya sedang belajar PHP";
-echo $kalimat;
+$hari = "Senin";
+
+switch ($hari) {
+    case "Senin":
+        echo "Hari kerja";
+        break;
+    case "Minggu":
+        echo "Hari libur";
+        break;
+    default:
+        echo "Hari tidak dikenal";
+}
 ```
 
-**🔢 Integer**
-Bilangan bulat
+## 2️⃣ Operator Perbandingan
 
-```php
-$umur = 22;
-```
+| Operator | Fungsi           |
+| -------- | ---------------- |
+| ==       | Sama dengan      |
+| !=       | Tidak sama       |
+| >        | Lebih besar      |
+| <        | Lebih kecil      |
+| >=       | Lebih besar sama |
+| <=       | Lebih kecil sama |
 
-**🔧 Praktik – Integer**
-
-```php
-<?php
-$jumlah = 5;
-echo $jumlah;
-```
-
-**🔢 Float**
-Bilangan desimal
-
-```php
-$harga = 19.99;
-```
-
-**🔧 Praktik – Float**
-
-```php
-<?php
-$nilai = 87.5;
-echo $nilai;
-```
-
-**🔘 Boolean**
-Nilai **true / false**
-
-```php
-$isLogin = true;
-```
-
-**🔧 Praktik – Boolean**
-
-```php
-<?php
-$aktif = true;
-var_dump($aktif);
-```
-
-## 5️⃣ Operator Aritmatika
-
-| Operator | Fungsi      |
-| -------- | ----------- |
-| +        | Penjumlahan |
-| -        | Pengurangan |
-| \*       | Perkalian   |
-| /        | Pembagian   |
-| %        | Sisa bagi   |
-
-**🔧 Praktik 4 – Aritmatika**
+**🔧 Praktik 5 – Perbandingan**
 
 ```php
 <?php
 $a = 10;
-$b = 3;
+$b = 5;
 
-echo $a + $b; // 13
-echo "<br>";
-echo $a % $b; // 1
+var_dump($a > $b);
 ```
 
-## 6️⃣ Operator Assignment (`+=`, `-=`)
+## 3️⃣ Operator Logika
 
-Digunakan untuk **memperbarui nilai variabel**
+Digunakan untuk **menggabungkan beberapa kondisi**.
+| Operator | Arti | | |
+| -------- | ------ | - | ---- |
+| && | Dan | | |
+| | | | Atau |
+| ! | Negasi | | |
 
-**Contoh:**
-
-```php
-$total = 100;
-$total += 50; // total = total + 50
-```
-
-**🔧 Praktik 5 – Assignment Operator**
+**🔧 Praktik 6 – Logika**
 
 ```php
 <?php
-$saldo = 1000;
-$saldo -= 200;
-echo $saldo;
+$nilai = 80;
+$absen = 90;
+
+if ($nilai >= 75 && $absen >= 80) {
+    echo "Lulus";
+} else {
+    echo "Tidak lulus";
+}
 ```
 
-## 7️⃣ `var_dump()` untuk Debugging
+## 4️⃣ Perulangan (Loop)
 
-**Apa itu debugging?**
-Proses **melihat isi & tipe data variabel**
+Loop digunakan untuk **mengulang proses tanpa menulis kode berulang**.
 
-`var_dump()`
-Menampilkan:
+### 🔹 `for`
 
-- Tipe data
-- Nilai
-- Panjang data
+**Konsep**
+Digunakan saat jumlah perulangan **sudah diketahui**.
 
-**🔧 Praktik 6 – Debugging**
+```php
+for (awal; kondisi; perubahan) {
+}
+```
+
+**🔧 Praktik 7 – for**
 
 ```php
 <?php
-$nama = "Andi";
-$umur = 22;
-$ipk = 3.75;
-
-var_dump($nama);
-var_dump($umur);
-var_dump($ipk);
+for ($i = 1; $i <= 10; $i++) {
+    echo $i . "<br>";
+}
 ```
 
-## 🧪 Praktik 1 – Hitung Total Belanja
+### 🔹 `while`
 
-**🎯 Studi Kasus:**
+**Konsep**
+Loop berjalan **selama kondisi bernilai true**.
 
-- Harga buku = 50.000
-- Jumlah = 3
-- Diskon = 10.000
-
-**Kode:**
+**🔧 Praktik 8 – while**
 
 ```php
 <?php
-$hargaBuku = 50000;
-$jumlah = 3;
-$diskon = 10000;
+$i = 1;
 
-$total = ($hargaBuku * $jumlah) - $diskon;
-
-echo "Total Belanja: Rp " . $total;
+while ($i <= 5) {
+    echo $i . "<br>";
+    $i++;
+}
 ```
 
-## 🧪 Praktik 2 – Biodata Sederhana
+### 🔹 do while
 
-**🎯 Target Output:**
+**Konsep**
+Loop dijalankan **minimal satu kali**.
+
+**🔧 Praktik 9 – do while**
+
+```php
+<?php
+$i = 1;
+
+do {
+    echo $i . "<br>";
+    $i++;
+} while ($i <= 3);
+```
+
+### 🔹 `foreach`
+
+**Konsep**
+Loop khusus untuk **array**.
+
+**🔧 Praktik 10 – foreach**
+
+```php
+<?php
+$buah = ["Apel", "Jeruk", "Mangga"];
+
+foreach ($buah as $item) {
+    echo $item . "<br>";
+}
+```
+
+## Praktik
+
+### ✅ 1 – Menentukan Lulus / Tidak
+
+```php
+<?php
+$nilai = 78;
+
+if ($nilai >= 75) {
+    echo "Status: Lulus";
+} else {
+    echo "Status: Tidak Lulus";
+}
+```
+
+**📌 Output:**
 
 ```txt
-Nama: Budi
-Umur: 22 tahun
-Status Mahasiswa: true
-IPK: 3.8
+Status: Lulus
 ```
 
-**Kode:**
+### ✅ 2 – Menampilkan Angka 1–10
 
 ```php
 <?php
-$nama = "Budi";
-$umur = 22;
-$statusMahasiswa = true;
-$ipk = 3.8;
+for ($i = 1; $i <= 10; $i++) {
+    echo $i . " ";
+}
+```
 
-echo "Nama: $nama <br>";
-echo "Umur: $umur tahun <br>";
-echo "Status Mahasiswa: ";
-var_dump($statusMahasiswa);
-echo "<br>";
-echo "IPK: $ipk";
+**📌 Output:**
+
+```txt
+1 2 3 4 5 6 7 8 9 10
+```
+
+### ✅ 3 – Loop Data Array
+
+```php
+<?php
+$mahasiswa = ["Andi", "Budi", "Citra"];
+
+foreach ($mahasiswa as $nama) {
+    echo "Nama Mahasiswa: $nama <br>";
+}
+```
+
+**📌 Output:**
+
+```txt
+Nama Mahasiswa: Andi
+Nama Mahasiswa: Budi
+Nama Mahasiswa: Citra
 ```
 
 ## 🎯 Tugas Mandiri
 
-1. Buat program:
-
-   - Total belanja + pajak
-   - Output
+1. Tentukan grade nilai (A, B, C, D)
+   Output
 
    ```txt
-   Harga Barang : Rp 50.000
-   Jumlah Barang : 3
-   Total Awal : Rp 150.000
-   Pajak (10%) : Rp 15.000
-   Total Bayar : Rp 165.000
+   Nilai: 88
+   Grade: A
+   ```
+
+   Catatan:
+   Rentang nilai **boleh berbeda**, yang penting **logika percabangan benar**.
+
+2. Tampilkan bilangan genap 1–20
+   Output
+
+   ```txt
+   Bilangan genap 1–20:
+   2 4 6 8 10 12 14 16 18 20
 
    ```
 
-2. Buat biodata diri sendiri
-   Gunakan:
+   📌 Catatan:
 
-   - 4 tipe data
-   - Operator aritmatika
-   - var_dump()
-   - Output
+   - Bisa dipisah spasi atau `<br>`
+   - Boleh pakai `for` atau `while`
+
+3. Loop data nilai siswa dalam array
+   Output
 
    ```txt
-   string(4) "Andi"
-   int(22)
-   float(3.75)
-   bool(true)
-
+   Nama: Andi | Nilai: 85 | Status: Lulus
+   Nama: Budi | Nilai: 70 | Status: Tidak Lulus
+   Nama: Citra | Nilai: 90 | Status: Lulus
    ```
+
+   📌 Catatan:
+
+   - Status boleh ditentukan dengan `if`
+   - Data array boleh berbeda
