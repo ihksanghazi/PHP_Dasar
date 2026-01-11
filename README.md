@@ -1,337 +1,298 @@
-# 📘 Modul 3 – Percabangan & Loop PHP
+# 📘 Modul 4 – Function PHP
 
 **🎯 Tujuan Pembelajaran**
 Setelah modul ini, siswa mampu:
 
-- Mengambil keputusan menggunakan percabangan
-- Menggunakan operator perbandingan & logika
-- Mengulang proses dengan berbagai jenis loop
-- Mengolah data array menggunakan perulangan
+- Memahami konsep function
+- Membuat dan menggunakan function
+- Mengirim data lewat parameter
+- Mengembalikan nilai dengan `return`
+- Memahami scope variabel
+- Menggunakan function untuk studi kasus nyata
 
-## 1️⃣ Percabangan (Conditional Statement)
+## 1️⃣ Pengertian Function
 
-Percabangan digunakan saat program **harus memilih satu kondisi**.
+**Apa itu function?**
 
-### 🔹 `if`
+**Function** adalah kumpulan kode yang:
 
-**Konsep**
-Kode dijalankan **jika kondisi bernilai true**.
+- Memiliki tugas tertentu
+- Bisa dipanggil berulang kali
+- Membuat kode lebih rapi & terstruktur
 
-```php
-if (kondisi) {
-    // kode dijalankan jika true
-}
-```
+📌 Analogi:
+Function = **mesin**
+Parameter = **bahan**
+Return = **hasil**
 
-**🔧 Praktik 1 – if**
-
-```php
-<?php
-$nilai = 80;
-
-if ($nilai >= 75) {
-    echo "Anda lulus";
-}
-```
-
-### 🔹 `if else`
-
-**Konsep**
-Jika kondisi `if` salah, maka `else` dijalankan.
-
-```php
-if (kondisi) {
-    // true
-} else {
-    // false
-}
-```
-
-**🔧 Praktik 2 – if else**
+**🔧 Praktik 1 – Tanpa Function (Kurang Efisien)**
 
 ```php
 <?php
-$nilai = 60;
-
-if ($nilai >= 75) {
-    echo "Anda lulus";
-} else {
-    echo "Anda tidak lulus";
-}
+$panjang = 10;
+$lebar = 5;
+$luas = $panjang * $lebar;
+echo $luas;
 ```
 
-### 🔹 `elseif`
+Jika dipakai berkali-kali → **kode berulang**
 
-Konsep
-Digunakan jika **banyak kondisi**.
+## 2️⃣ Membuat Function
+
+**Struktur dasar function**
 
 ```php
-if (kondisi1) {
-    aksi 1
-} elseif (kondisi2) {
-    aksi 2
-} else {
-    aksi 3
+function namaFunction() {
+    // kode
 }
 ```
 
-**🔧 Praktik 3 – elseif**
+**🔧 Praktik 2 – Function Sederhana**
 
 ```php
 <?php
-$nilai = 85;
-
-if ($nilai >= 85) {
-    echo "Nilai A";
-} elseif ($nilai >= 75) {
-    echo "Nilai B";
-} else {
-    echo "Nilai C";
+function sapa() {
+    echo "Halo, selamat belajar PHP";
 }
+
+sapa();
 ```
 
-### 🔹 `switch`
+📌 Output:
 
-**Konsep**
-Digunakan jika **pilihan berdasarkan nilai tertentu**.
+```txt
+Halo, selamat belajar PHP
+```
+
+## 3️⃣ Parameter & Argument
+
+**Konsep:**
+
+- **Parameter** → variabel di function
+- **Argument** → nilai yang dikirim saat dipanggil
 
 ```php
-switch ($variabel) {
-    case nilai1:
-        break;
-    case nilai2:
-        break;
-    default:
+function sapa($nama) {
+    echo "Halo $nama";
 }
+
+sapa("Andi");
+
 ```
 
-**🔧 Praktik 4 – switch**
+**🔧 Praktik 3 – Parameter**
 
 ```php
 <?php
-$hari = "Senin";
-
-switch ($hari) {
-    case "Senin":
-        echo "Hari kerja";
-        break;
-    case "Minggu":
-        echo "Hari libur";
-        break;
-    default:
-        echo "Hari tidak dikenal";
+function perkenalan($nama, $umur) {
+    echo "Nama: $nama <br>";
+    echo "Umur: $umur tahun";
 }
+
+perkenalan("Budi", 22);
 ```
 
-## 2️⃣ Operator Perbandingan
+📌 Output:
 
-| Operator | Fungsi           |
-| -------- | ---------------- |
-| ==       | Sama dengan      |
-| !=       | Tidak sama       |
-| >        | Lebih besar      |
-| <        | Lebih kecil      |
-| >=       | Lebih besar sama |
-| <=       | Lebih kecil sama |
+```txt
+Nama: Budi
+Umur: 22 tahun
+```
 
-**🔧 Praktik 5 – Perbandingan**
+## 4️⃣ Return Value
+
+**Konsep:**
+`return` digunakan untuk **mengembalikan nilai** dari function.
+📌 Setelah `return`, kode **tidak dijalankan lagi**.
+
+**🔧 Praktik 4 – Return**
 
 ```php
 <?php
-$a = 10;
-$b = 5;
+function tambah($a, $b) {
+    return $a + $b;
+}
 
-var_dump($a > $b);
+$hasil = tambah(5, 3);
+echo $hasil;
 ```
 
-## 3️⃣ Operator Logika
+📌 Output:
 
-Digunakan untuk **menggabungkan beberapa kondisi**.
-| Operator | Arti | | |
-| -------- | ------ | - | ---- |
-| && | Dan | | |
-| | | | Atau |
-| ! | Negasi | | |
+```txt
+8
+```
 
-**🔧 Praktik 6 – Logika**
+## 5️⃣ Function Tanpa Parameter
+
+**Konsep:**
+
+Function dijalankan **tanpa input dari luar**.
+
+**🔧 Praktik 5 – Tanpa Parameter**
 
 ```php
 <?php
-$nilai = 80;
-$absen = 90;
-
-if ($nilai >= 75 && $absen >= 80) {
-    echo "Lulus";
-} else {
-    echo "Tidak lulus";
+function infoAplikasi() {
+    return "Aplikasi Sistem Akademik";
 }
+
+echo infoAplikasi();
 ```
 
-## 4️⃣ Perulangan (Loop)
+📌 Output:
 
-Loop digunakan untuk **mengulang proses tanpa menulis kode berulang**.
-
-### 🔹 `for`
-
-**Konsep**
-Digunakan saat jumlah perulangan **sudah diketahui**.
-
-```php
-for (awal; kondisi; perubahan) {
-}
+```txt
+Aplikasi Sistem Akademik
 ```
 
-**🔧 Praktik 7 – for**
+## 6️⃣ Function dengan Default Parameter
+
+**Konsep:**
+
+Jika argument **tidak dikirim**, maka nilai default dipakai.
+
+**🔧 Praktik 6 – Default Parameter**
 
 ```php
 <?php
-for ($i = 1; $i <= 10; $i++) {
-    echo $i . "<br>";
+function hitungDiskon($harga, $diskon = 10) {
+    return $harga - ($harga * $diskon / 100);
 }
+
+echo hitungDiskon(100000);
 ```
 
-### 🔹 `while`
+📌 Output:
 
-**Konsep**
-Loop berjalan **selama kondisi bernilai true**.
+```txt
+90000
+```
 
-**🔧 Praktik 8 – while**
+📌 Dengan argument:
+
+```php
+echo hitungDiskon(100000, 20);
+```
+
+Output:
+
+```txt
+80000
+```
+
+## 7️⃣ Scope Variabel (Local vs Global)
+
+**Local Scope**
+Variabel hanya bisa diakses **di dalam function**
+
+**Global Scope**
+Variabel di luar function
+Perlu keyword `global` untuk dipakai di function
+
+**🔧 Praktik 7 – Scope**
 
 ```php
 <?php
-$i = 1;
+$nama = "Andi";
 
-while ($i <= 5) {
-    echo $i . "<br>";
-    $i++;
+function tampilNama() {
+    global $nama;
+    echo $nama;
 }
+
+tampilNama();
 ```
 
-### 🔹 do while
+📌 Output:
 
-**Konsep**
-Loop dijalankan **minimal satu kali**.
-
-**🔧 Praktik 9 – do while**
-
-```php
-<?php
-$i = 1;
-
-do {
-    echo $i . "<br>";
-    $i++;
-} while ($i <= 3);
-```
-
-### 🔹 `foreach`
-
-**Konsep**
-Loop khusus untuk **array**.
-
-**🔧 Praktik 10 – foreach**
-
-```php
-<?php
-$buah = ["Apel", "Jeruk", "Mangga"];
-
-foreach ($buah as $item) {
-    echo $item . "<br>";
-}
+```txt
+Andi
 ```
 
 ## Praktik
 
-### ✅ 1 – Menentukan Lulus / Tidak
+### ✅ 1 – Function Hitung Luas Persegi Panjang
 
 ```php
 <?php
-$nilai = 78;
-
-if ($nilai >= 75) {
-    echo "Status: Lulus";
-} else {
-    echo "Status: Tidak Lulus";
+function hitungLuas($panjang, $lebar) {
+    return $panjang * $lebar;
 }
+
+echo "Luas: " . hitungLuas(10, 5);
 ```
 
-**📌 Output:**
+📌 Output:
 
 ```txt
-Status: Lulus
+Luas: 50
 ```
 
-### ✅ 2 – Menampilkan Angka 1–10
+### ✅ 2 – Function Cek Ganjil / Genap
 
 ```php
 <?php
-for ($i = 1; $i <= 10; $i++) {
-    echo $i . " ";
+function cekGanjilGenap($angka) {
+    if ($angka % 2 == 0) {
+        return "Genap";
+    } else {
+        return "Ganjil";
+    }
 }
+
+echo cekGanjilGenap(7);
 ```
 
-**📌 Output:**
+📌 Output:
 
 ```txt
-1 2 3 4 5 6 7 8 9 10
-```
-
-### ✅ 3 – Loop Data Array
-
-```php
-<?php
-$mahasiswa = ["Andi", "Budi", "Citra"];
-
-foreach ($mahasiswa as $nama) {
-    echo "Nama Mahasiswa: $nama <br>";
-}
-```
-
-**📌 Output:**
-
-```txt
-Nama Mahasiswa: Andi
-Nama Mahasiswa: Budi
-Nama Mahasiswa: Citra
+Ganjil
 ```
 
 ## 🎯 Tugas Mandiri
 
-1. Tentukan grade nilai (A, B, C, D)
-   Output
+1. Function hitung keliling persegi panjang
+   Output :
 
    ```txt
-   Nilai: 88
-   Grade: A
-   ```
-
-   Catatan:
-   Rentang nilai **boleh berbeda**, yang penting **logika percabangan benar**.
-
-2. Tampilkan bilangan genap 1–20
-   Output
-
-   ```txt
-   Bilangan genap 1–20:
-   2 4 6 8 10 12 14 16 18 20
-
+   Panjang : 10
+   Lebar   : 5
+   Keliling Persegi Panjang : 30
    ```
 
    📌 Catatan:
 
-   - Bisa dipisah spasi atau `<br>`
-   - Boleh pakai `for` atau `while`
+   - Rumus: `2 × (panjang + lebar)`
+   - Format tampilan boleh berbeda
 
-3. Loop data nilai siswa dalam array
+2. Function konversi nilai ke grade
    Output
 
    ```txt
-   Nama: Andi | Nilai: 85 | Status: Lulus
-   Nama: Budi | Nilai: 70 | Status: Tidak Lulus
-   Nama: Citra | Nilai: 90 | Status: Lulus
+   Nilai : 92
+   Grade : A
    ```
 
    📌 Catatan:
 
-   - Status boleh ditentukan dengan `if`
-   - Data array boleh berbeda
+   - Rentang grade boleh berbeda
+   - Wajib menggunakan `if / elseif`
+
+3. Function sapa dengan nama default
+   Output Tanpa Argument
+
+   ```txt
+   Halo, Selamat datang!
+   ```
+
+   Output Dengan Argument
+
+   ```txt
+   Halo, Andi! Selamat datang!
+   ```
+
+   📌 Catatan:
+
+   - Gunakan default parameter
+   - Kalimat sapaan boleh dikreasikan
