@@ -1,284 +1,297 @@
-# 📘 Modul 1 – Sintaks PHP
+# 📘 Modul 2 – Variabel & Tipe Data PHP
 
 **🎯 Tujuan Pembelajaran**
 Setelah modul ini, siswa mampu:
 
-- Memahami apa itu PHP dan kegunaannya
-- Menjalankan PHP di komputer sendiri
-- Menulis sintaks PHP dasar tanpa error
-- Membuat **file** `index.php` **pertama**
+- Memahami konsep variabel di PHP
+- Menggunakan berbagai tipe data dasar
+- Melakukan operasi perhitungan
+- Melakukan debugging sederhana dengan `var_dump()`
+- Membuat program **perhitungan & biodata**
 
-## 1️⃣ Pengertian PHP & Kegunaannya
+## 1️⃣ Konsep Variabel di PHP (`$nama`)
 
-**Apa itu PHP?**
-**PHP (Hypertext Preprocessor)** adalah bahasa pemrograman **server-side** yang digunakan untuk:
+**Apa itu variabel?**
+Variabel adalah **wadah untuk menyimpan data** yang nilainya bisa berubah.
+📌 Di PHP, **SEMUA variabel diawali tanda** `$`
 
-- Mengolah data
-- Membuat website dinamis
-- Menghubungkan website dengan database
-
-📌 **Server-side** artinya:
-Kode PHP **diproses di server**, bukan di browser.
-
-**Contoh website yang memakai PHP:**
-
-- Website login & register
-- Sistem informasi kampus
-- Dashboard admin
-- Website dengan form & database
-
-**Perbedaan HTML vs PHP**
-| HTML | PHP |
-| ---------------------- | ---------------- |
-| Static | Dynamic |
-| Tidak bisa proses data | Bisa proses data |
-| Langsung tampil | Diproses dulu |
-
-🔧 Analogi
-
-HTML = tampilan
-PHP = otak yang berpikir di belakang layar
-
-## 2️⃣ Cara Menjalankan PHP (XAMPP / Laragon)
-
-PHP **tidak bisa dijalankan langsung** seperti HTML.
-Butuh **web server + PHP interpreter**.
-
-**Opsi 1: XAMPP**
-
-Isi di dalamnya:
-
-- Apache (server)
-- PHP
-- MySQL
-
-📁 Folder kerja:
-
-```txt
-C:\xampp\htdocs\
-```
-
-**Opsi 2: Laragon (disarankan)**
-
-Lebih ringan & modern.
-
-📁 Folder kerja:
-
-```txt
-C:\laragon\www\
-```
-
-**Cara Menjalankan:**
-
-1. Install XAMPP / Laragon
-2. Jalankan **Apache**
-3. Simpan file PHP di folder htdocs / www
-
-Buka browser:
-
-```txt
-http://localhost/nama_folder
-```
-
-**🔧 Praktik 2 – Cek Server**
-
-Buat file:
-
-```txt
-test.php
-```
-
-Isi:
+**Contoh Variabel:**
 
 ```php
 <?php
-phpinfo();
-?>
+$nama = "Andi";
+$umur = 22;
 ```
 
-Jika muncul halaman info PHP → **server berhasil**
-
-## 3️⃣ Struktur Dasar File PHP
-
-**Tag PHP**
-
-Semua kode PHP **WAJIB** berada di dalam:
+**🔧 Praktik 1 – Variabel Dasar**
+Buat file `variabel.php`:
 
 ```php
 <?php
-// kode PHP di sini
-?>
+$pesan = "Belajar PHP itu seru";
+echo $pesan;
 ```
 
-📌 Jika PHP berada di awal file, `?>` **boleh tidak ditulis**.
+## 2️⃣ Aturan Penamaan Variabel
 
-**Contoh struktur file:**
+**Aturan wajib:**
 
-```php
-<?php
-echo "Hello PHP";
-```
-
-**🔧 Praktik 3 – File PHP Pertama**
-Buat file:
-
-```txt
-index.php
-```
-
-Isi:
-
-```php
-<?php
-echo "Halo, ini PHP pertama saya!";
-```
-
-Buka di browser:
-
-```txt
-http://localhost/index.php
-```
-
-## 4️⃣ Statement & Tanda Titik Koma ;
-
-**Apa itu statement?**
-
-Statement adalah **satu perintah PHP**.
-
-📌 **SETIAP statement WAJIB diakhiri** `;`
+- ✔ Diawali `$`
+- ✔ Tidak boleh diawali angka
+- ✔ Tidak boleh ada spasi
+- ✔ Case-sensitive (`$nama` ≠ `$Nama`)
 
 **Contoh benar:**
 
 ```php
-echo "Halo";
-echo "PHP";
+$nama;
+$umur;
+$totalBelanja;
 ```
 
-Contoh salah ❌:
+**Contoh salah ❌:**
 
 ```php
-echo "Halo"
+$1nama;
+$nama saya;
 ```
 
-➡️ Akan muncul **error**
-
-## 5️⃣ Output Dasar: `echo` & `print`
-
-`echo`
-
-- Paling sering dipakai
-- Lebih cepat
-- Bisa menampilkan banyak teks
-
-```php
-echo "Halo Dunia";
-```
-
-`print`
-
-- Mirip `echo`
-- Jarang dipakai
-
-```php
-print "Halo Dunia";
-```
-
-📌 Perbedaan:
-| echo | print |
-| ------------------- | -------------------- |
-| Cepat | Sedikit lebih lambat |
-| Bisa banyak argumen | Satu argumen |
-
-**🔧 Praktik 5 – Output**
+**🔧 Praktik 2 – Penamaan Variabel**
 
 ```php
 <?php
-echo "Nama saya Andi <br>";
-print "Saya belajar PHP";
+$namaLengkap = "Budi Santoso";
+$umurSekarang = 22;
+echo $namaLengkap;
 ```
 
-## 6️⃣ Komentar dalam PHP
+## 3️⃣ Assignment (`=`)
 
-Komentar = catatan, **tidak dieksekusi PHP**
+**Apa itu assignment?**
+Assignment adalah **memberi nilai ke variabel** menggunakan operator `=`.
+📌 Dibaca: “diisi dengan”
 
-**Komentar satu baris**
+**Contoh:**
 
 ```php
-// Ini komentar
+$nilai = 90;
 ```
 
-**Komentar banyak baris**
-
-```php
-/*
-Ini komentar
-lebih dari satu baris
-*/
-```
-
-**🔧 Praktik 6 – Komentar**
+**🔧 Praktik 3 – Assignment**
 
 ```php
 <?php
-// Ini adalah komentar satu baris
-echo "Halo";
-
-/*
-Komentar ini
-tidak akan muncul
-*/
+$angka = 10;
+$angka = 20; // nilai berubah
+echo $angka;
 ```
 
-## 7️⃣ Error Umum pada Sintaks PHP
+## 4️⃣ Tipe Data Dasar PHP
 
-**❌ Error 1: Lupa titik koma**
+**🔤 String**
+Digunakan untuk **teks**
 
 ```php
-echo "Halo"
+$nama = "Andi";
 ```
 
-**❌ Error 2: Tag PHP tidak lengkap**
+🔧 **Praktik – String**
 
 ```php
-<?
-echo "Halo";
+<?php
+$kalimat = "Saya sedang belajar PHP";
+echo $kalimat;
 ```
 
-**❌ Error 3: Salah tanda kutip**
+**🔢 Integer**
+Bilangan bulat
 
 ```php
-echo "Halo';
+$umur = 22;
 ```
 
-📌 Tips menghindari error:
+**🔧 Praktik – Integer**
 
-- Gunakan **VS Code**
-- Perhatikan warna syntax
-- Baca pesan error di browser
+```php
+<?php
+$jumlah = 5;
+echo $jumlah;
+```
 
-**🔧 Praktik 7 – Mencari Error**
-Coba buat error, lalu:
+**🔢 Float**
+Bilangan desimal
 
-- Baca pesan error
-- Perbaiki sendiri
+```php
+$harga = 19.99;
+```
 
-## Praktik
+**🔧 Praktik – Float**
 
-Buat file `index.php` yang:
+```php
+<?php
+$nilai = 87.5;
+echo $nilai;
+```
 
-- Menampilkan:
-  - Nama
-  - Umur
-  - Status belajar PHP
-- Gunakan:
-  - echo
-  - Komentar
-  - `<br>`
+**🔘 Boolean**
+Nilai **true / false**
 
-**Contoh Output:**
+```php
+$isLogin = true;
+```
+
+**🔧 Praktik – Boolean**
+
+```php
+<?php
+$aktif = true;
+var_dump($aktif);
+```
+
+## 5️⃣ Operator Aritmatika
+
+| Operator | Fungsi      |
+| -------- | ----------- |
+| +        | Penjumlahan |
+| -        | Pengurangan |
+| \*       | Perkalian   |
+| /        | Pembagian   |
+| %        | Sisa bagi   |
+
+**🔧 Praktik 4 – Aritmatika**
+
+```php
+<?php
+$a = 10;
+$b = 3;
+
+echo $a + $b; // 13
+echo "<br>";
+echo $a % $b; // 1
+```
+
+## 6️⃣ Operator Assignment (`+=`, `-=`)
+
+Digunakan untuk **memperbarui nilai variabel**
+
+**Contoh:**
+
+```php
+$total = 100;
+$total += 50; // total = total + 50
+```
+
+**🔧 Praktik 5 – Assignment Operator**
+
+```php
+<?php
+$saldo = 1000;
+$saldo -= 200;
+echo $saldo;
+```
+
+## 7️⃣ `var_dump()` untuk Debugging
+
+**Apa itu debugging?**
+Proses **melihat isi & tipe data variabel**
+
+`var_dump()`
+Menampilkan:
+
+- Tipe data
+- Nilai
+- Panjang data
+
+**🔧 Praktik 6 – Debugging**
+
+```php
+<?php
+$nama = "Andi";
+$umur = 22;
+$ipk = 3.75;
+
+var_dump($nama);
+var_dump($umur);
+var_dump($ipk);
+```
+
+## 🧪 Praktik 1 – Hitung Total Belanja
+
+**🎯 Studi Kasus:**
+
+- Harga buku = 50.000
+- Jumlah = 3
+- Diskon = 10.000
+
+**Kode:**
+
+```php
+<?php
+$hargaBuku = 50000;
+$jumlah = 3;
+$diskon = 10000;
+
+$total = ($hargaBuku * $jumlah) - $diskon;
+
+echo "Total Belanja: Rp " . $total;
+```
+
+## 🧪 Praktik 2 – Biodata Sederhana
+
+**🎯 Target Output:**
 
 ```txt
 Nama: Budi
 Umur: 22 tahun
-Status: Belajar PHP Dasar
+Status Mahasiswa: true
+IPK: 3.8
 ```
+
+**Kode:**
+
+```php
+<?php
+$nama = "Budi";
+$umur = 22;
+$statusMahasiswa = true;
+$ipk = 3.8;
+
+echo "Nama: $nama <br>";
+echo "Umur: $umur tahun <br>";
+echo "Status Mahasiswa: ";
+var_dump($statusMahasiswa);
+echo "<br>";
+echo "IPK: $ipk";
+```
+
+## 🎯 Tugas Mandiri
+
+1. Buat program:
+
+   - Total belanja + pajak
+   - Output
+
+   ```txt
+   Harga Barang : Rp 50.000
+   Jumlah Barang : 3
+   Total Awal : Rp 150.000
+   Pajak (10%) : Rp 15.000
+   Total Bayar : Rp 165.000
+
+   ```
+
+2. Buat biodata diri sendiri
+   Gunakan:
+
+   - 4 tipe data
+   - Operator aritmatika
+   - var_dump()
+   - Output
+
+   ```txt
+   string(4) "Andi"
+   int(22)
+   float(3.75)
+   bool(true)
+
+   ```
