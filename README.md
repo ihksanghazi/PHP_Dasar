@@ -1,298 +1,343 @@
-# 📘 Modul 4 – Function PHP
+# 📘 Modul 5 – Array & Associative Array PHP
 
 **🎯 Tujuan Pembelajaran**
-Setelah modul ini, siswa mampu:
+Setelah modul ini, mahasiswa mampu:
 
-- Memahami konsep function
-- Membuat dan menggunakan function
-- Mengirim data lewat parameter
-- Mengembalikan nilai dengan `return`
-- Memahami scope variabel
-- Menggunakan function untuk studi kasus nyata
+- Memahami konsep array sebagai kumpulan data
+- Menggunakan array indexed & associative
+- Mengakses, mengubah, dan menghitung isi array
+- Melakukan perulangan data dengan `foreach`
+- Mengenal array multidimensi untuk data kompleks
 
-## 1️⃣ Pengertian Function
+## 1️⃣ Pengertian Array
 
-**Apa itu function?**
+**Apa itu array?**
+**Array** adalah variabel yang dapat menyimpan **banyak nilai sekaligus** dalam satu nama variabel.
+📌 Tanpa array:
 
-**Function** adalah kumpulan kode yang:
+```php
+$nama1 = "Andi";
+$nama2 = "Budi";
+$nama3 = "Citra";
+```
 
-- Memiliki tugas tertentu
-- Bisa dipanggil berulang kali
-- Membuat kode lebih rapi & terstruktur
+📌 Dengan array:
 
-📌 Analogi:
-Function = **mesin**
-Parameter = **bahan**
-Return = **hasil**
+```php
+$nama = ["Andi", "Budi", "Citra"];
+```
 
-**🔧 Praktik 1 – Tanpa Function (Kurang Efisien)**
+**🔧 Praktik 1 – Array Sederhana**
 
 ```php
 <?php
-$panjang = 10;
-$lebar = 5;
-$luas = $panjang * $lebar;
-echo $luas;
-```
-
-Jika dipakai berkali-kali → **kode berulang**
-
-## 2️⃣ Membuat Function
-
-**Struktur dasar function**
-
-```php
-function namaFunction() {
-    // kode
-}
-```
-
-**🔧 Praktik 2 – Function Sederhana**
-
-```php
-<?php
-function sapa() {
-    echo "Halo, selamat belajar PHP";
-}
-
-sapa();
+$buah = ["Apel", "Jeruk", "Mangga"];
+echo $buah[0];
 ```
 
 📌 Output:
 
 ```txt
-Halo, selamat belajar PHP
+Apel
 ```
 
-## 3️⃣ Parameter & Argument
+## 2️⃣ Array Indexed
 
-**Konsep:**
+**Konsep**
 
-- **Parameter** → variabel di function
-- **Argument** → nilai yang dikirim saat dipanggil
+- Index dimulai dari **0**
+- Urutan data sangat penting
+
+**Contoh:**
 
 ```php
-function sapa($nama) {
-    echo "Halo $nama";
-}
-
-sapa("Andi");
-
+$hobi = ["Membaca", "Coding", "Olahraga"];
 ```
 
-**🔧 Praktik 3 – Parameter**
+**🔧 Praktik 2 – Array Indexed**
 
 ```php
 <?php
-function perkenalan($nama, $umur) {
-    echo "Nama: $nama <br>";
-    echo "Umur: $umur tahun";
-}
+$hobi = ["Membaca", "Coding", "Olahraga"];
 
-perkenalan("Budi", 22);
+echo $hobi[1];
 ```
 
 📌 Output:
 
 ```txt
-Nama: Budi
-Umur: 22 tahun
+Coding
 ```
 
-## 4️⃣ Return Value
+## 3️⃣ Array Associative
 
-**Konsep:**
-`return` digunakan untuk **mengembalikan nilai** dari function.
-📌 Setelah `return`, kode **tidak dijalankan lagi**.
+**Konsep**
 
-**🔧 Praktik 4 – Return**
+- Index diganti **key (nama sendiri)**
+- Lebih mudah untuk data berpasangan
+
+**Contoh:**
+
+```php
+$mahasiswa = [
+    "nama" => "Andi",
+    "umur" => 22,
+    "ipk" => 3.8
+];
+```
+
+**🔧 Praktik 3 – Array Associative**
 
 ```php
 <?php
-function tambah($a, $b) {
-    return $a + $b;
-}
+$mahasiswa = [
+    "nama" => "Andi",
+    "umur" => 22,
+    "jurusan" => "Informatika"
+];
 
-$hasil = tambah(5, 3);
-echo $hasil;
+echo $mahasiswa["nama"];
 ```
 
 📌 Output:
 
-```txt
-8
-```
-
-## 5️⃣ Function Tanpa Parameter
-
-**Konsep:**
-
-Function dijalankan **tanpa input dari luar**.
-
-**🔧 Praktik 5 – Tanpa Parameter**
-
 ```php
-<?php
-function infoAplikasi() {
-    return "Aplikasi Sistem Akademik";
-}
-
-echo infoAplikasi();
-```
-
-📌 Output:
-
-```txt
-Aplikasi Sistem Akademik
-```
-
-## 6️⃣ Function dengan Default Parameter
-
-**Konsep:**
-
-Jika argument **tidak dikirim**, maka nilai default dipakai.
-
-**🔧 Praktik 6 – Default Parameter**
-
-```php
-<?php
-function hitungDiskon($harga, $diskon = 10) {
-    return $harga - ($harga * $diskon / 100);
-}
-
-echo hitungDiskon(100000);
-```
-
-📌 Output:
-
-```txt
-90000
-```
-
-📌 Dengan argument:
-
-```php
-echo hitungDiskon(100000, 20);
-```
-
-Output:
-
-```txt
-80000
-```
-
-## 7️⃣ Scope Variabel (Local vs Global)
-
-**Local Scope**
-Variabel hanya bisa diakses **di dalam function**
-
-**Global Scope**
-Variabel di luar function
-Perlu keyword `global` untuk dipakai di function
-
-**🔧 Praktik 7 – Scope**
-
-```php
-<?php
-$nama = "Andi";
-
-function tampilNama() {
-    global $nama;
-    echo $nama;
-}
-
-tampilNama();
-```
-
-📌 Output:
-
-```txt
 Andi
 ```
 
-## Praktik
+## 4️⃣ Akses & Manipulasi Array
 
-### ✅ 1 – Function Hitung Luas Persegi Panjang
+**Akses data:**
+
+```php
+echo $buah[0];
+```
+
+**Mengubah data:**
+
+```php
+$buah[1] = "Pisang";
+```
+
+**Menambah data:**
+
+```php
+$buah[] = "Anggur";
+```
+
+**🔧 Praktik 4 – Manipulasi Array**
 
 ```php
 <?php
-function hitungLuas($panjang, $lebar) {
-    return $panjang * $lebar;
-}
+$buah = ["Apel", "Jeruk"];
 
-echo "Luas: " . hitungLuas(10, 5);
+$buah[] = "Mangga";
+$buah[0] = "Pisang";
+
+print_r($buah);
 ```
 
 📌 Output:
 
 ```txt
-Luas: 50
+Array ( [0] => Pisang [1] => Jeruk [2] => Mangga )
 ```
 
-### ✅ 2 – Function Cek Ganjil / Genap
+## 5️⃣ `count()` – Menghitung Jumlah Data
+
+**Konsep**
+`count()` digunakan untuk mengetahui **jumlah elemen array**.
+
+**🔧 Praktik 5 – count()**
 
 ```php
 <?php
-function cekGanjilGenap($angka) {
-    if ($angka % 2 == 0) {
-        return "Genap";
-    } else {
-        return "Ganjil";
-    }
-}
+$buah = ["Apel", "Jeruk", "Mangga"];
 
-echo cekGanjilGenap(7);
+echo count($buah);
 ```
 
 📌 Output:
 
 ```txt
-Ganjil
+3
 ```
 
-## 🎯 Tugas Mandiri
+## 6️⃣ Loop Array dengan `foreach`
 
-1. Function hitung keliling persegi panjang
-   Output :
+**Konsep**
+`foreach` digunakan untuk **mengakses semua isi array** tanpa index manual.
 
-   ```txt
-   Panjang : 10
-   Lebar   : 5
-   Keliling Persegi Panjang : 30
-   ```
+**🔧 Praktik 6 – foreach**
 
-   📌 Catatan:
+```php
+<?php
+$buah = ["Apel", "Jeruk", "Mangga"];
 
-   - Rumus: `2 × (panjang + lebar)`
-   - Format tampilan boleh berbeda
+foreach ($buah as $item) {
+    echo $item . "<br>";
+}
+```
 
-2. Function konversi nilai ke grade
+📌 Output:
+
+```txt
+Apel
+Jeruk
+Mangga
+```
+
+**🔧 Praktik 7 – foreach (Associative)**
+
+```php
+<?php
+$mahasiswa = [
+    "nama" => "Andi",
+    "umur" => 22,
+    "jurusan" => "Informatika"
+];
+
+foreach ($mahasiswa as $key => $value) {
+    echo "$key : $value <br>";
+}
+```
+
+📌 Output:
+
+```txt
+nama : Andi
+umur : 22
+jurusan : Informatika
+```
+
+## 7️⃣ Array Multidimensi (Pengenalan)
+
+**Konsep**
+Array di dalam array
+Digunakan untuk **data tabel / daftar kompleks**
+
+**Contoh:**
+
+```php
+$siswa = [
+    ["Andi", 80],
+    ["Budi", 75],
+    ["Citra", 90]
+];
+```
+
+**🔧 Praktik 8 – Multidimensi**
+
+```php
+<?php
+$siswa = [
+    ["nama" => "Andi", "nilai" => 80],
+    ["nama" => "Budi", "nilai" => 75],
+    ["nama" => "Citra", "nilai" => 90]
+];
+
+foreach ($siswa as $data) {
+    echo "Nama: {$data['nama']} - Nilai: {$data['nilai']} <br>";
+}
+```
+
+📌 Output:
+
+```txt
+Nama: Andi - Nilai: 80
+Nama: Budi - Nilai: 75
+Nama: Citra - Nilai: 90
+```
+
+## 🧪 Praktik
+
+### ✅ 1 – Daftar Siswa
+
+```php
+<?php
+$siswa = ["Andi", "Budi", "Citra", "Dina"];
+
+foreach ($siswa as $nama) {
+    echo "Nama Siswa: $nama <br>";
+}
+```
+
+📌 Output:
+
+```txt
+Nama Siswa: Andi
+Nama Siswa: Budi
+Nama Siswa: Citra
+Nama Siswa: Dina
+```
+
+### ✅ 2 – Data Produk (Nama & Harga)
+
+```php
+<?php
+$produk = [
+    ["nama" => "Laptop", "harga" => 8000000],
+    ["nama" => "Mouse", "harga" => 150000],
+    ["nama" => "Keyboard", "harga" => 300000]
+];
+
+foreach ($produk as $item) {
+    echo "Produk: {$item['nama']} - Harga: Rp {$item['harga']} <br>";
+}
+```
+
+📌 Output:
+
+```txt
+Produk: Laptop - Harga: Rp 8000000
+Produk: Mouse - Harga: Rp 150000
+Produk: Keyboard - Harga: Rp 300000
+```
+
+## 🎯 Tugas
+
+1. Tampilkan daftar mata kuliah
    Output
 
    ```txt
-   Nilai : 92
-   Grade : A
+   Daftar Mata Kuliah:
+
+   - Algoritma dan Pemrograman
+   - Basis Data
+   - Pemrograman Web
+   - Sistem Operasi
    ```
 
    📌 Catatan:
 
-   - Rentang grade boleh berbeda
-   - Wajib menggunakan `if / elseif`
+   - Bisa menggunakan `<br>` atau list HTML
+   - Isi mata kuliah boleh berbeda
 
-3. Function sapa dengan nama default
-   Output Tanpa Argument
+2. Data mahasiswa (nama, NIM, jurusan)
+   Output
 
    ```txt
-   Halo, Selamat datang!
+   Data Mahasiswa
+   Nama    : Andi Saputra
+   NIM     : 202201001
+   Jurusan : Teknik Informatika
+
    ```
 
-   Output Dengan Argument
+3. Hitung jumlah produk menggunakan count()
+   Output
 
    ```txt
-   Halo, Andi! Selamat datang!
+   Daftar Produk:
+   Laptop
+   Mouse
+   Keyboard
+
+   Jumlah Produk: 3
+
    ```
 
    📌 Catatan:
 
-   - Gunakan default parameter
-   - Kalimat sapaan boleh dikreasikan
+   - Output boleh digabung atau dipisah
+   - Yang penting `count()` digunakan
