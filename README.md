@@ -1,257 +1,296 @@
-# 1️⃣ Pengertian Method POST
+# 📘 Modul 8 – Validasi Input PHP
 
-**Apa itu POST?**
-**POST** adalah method HTTP untuk **mengirim data melalui body request**, bukan lewat URL.
+**🎯 Tujuan Pembelajaran**
+Setelah modul ini, mahasiswa mampu:
 
-📌 Ciri utama POST:
+- Menjelaskan pentingnya validasi input
+- Melakukan validasi sisi server (PHP)
+- Mengecek input kosong & format data
+- Menampilkan pesan error dengan rapi
+- Mencegah kesalahan input dasar
 
-- Data tidak terlihat di URL
-- Lebih aman daripada GET
-- Cocok untuk:
-  - Login
-  - Registrasi
-  - Input data
+## 1️⃣ Kenapa Validasi Input Itu Penting?
 
-**🔧 Analogi**
+**Masalah tanpa validasi:**
 
-- GET → kirim data lewat alamat (URL)
-- POST → kirim data lewat amplop tertutup
+- ❌ Data kosong
+- ❌ Format salah (email bukan email)
+- ❌ Data tidak logis (umur negatif)
+- ❌ Potensi celah keamanan
 
-## 2️⃣ Perbedaan GET vs POST
+**📌 Validasi = gerbang keamanan & kualitas data**
 
-| GET              | POST             |
-| ---------------- | ---------------- |
-| Data di URL      | Data tersembunyi |
-| Bisa di-bookmark | Tidak bisa       |
-| Kurang aman      | Lebih aman       |
-| Data terbatas    | Data lebih besar |
+**🔧 Contoh Masalah**
+Form dikirim tanpa nama:
 
-**🔧 Perbandingan**
-Perhatikan URL:
-
-- GET → `login.php?user=andi`
-- POST → login.php (tanpa data di URL)
-
-## 3️⃣ Struktur $\_POST
-
-**Apa itu** `$_POST`?
-`$_POST` adalah **array associative bawaan PHP** yang menyimpan data dari form POST.
-
-**Struktur:**
-
-```php
-$_POST["name_input"]
+```txt
+Nama:
+Email:
+Umur:
 ```
 
-**🔧 Praktik 3 – Melihat Isi $\_POST**
-File: `cek_post.php`
+➡️ Data tidak berguna ❌
+
+## 2️⃣ Validasi Sisi Server
+
+**Kenapa server-side?**
+
+- Validasi client (HTML) **bisa dilewati**
+- PHP **wajib mengecek ulang**
+
+**📌 Aturan emas:**
+
+- Jangan pernah percaya data dari user
+
+**🔧 Validasi di PHP**
 
 ```php
 <?php
-var_dump($_POST);
-```
+$nama = $_POST["nama"];
 
-📌 Saat form belum disubmit:
-
-```txt
-array(0) { }
-```
-
-📌 Setelah submit:
-
-```txt
-array(2) {
-  ["username"]=> string(4) "andi"
-  ["password"]=> string(6) "rahasia"
+if ($nama == "") {
+    echo "Nama wajib diisi";
 }
 ```
 
-## 4️⃣ Form POST
+## 3️⃣ Cek Input Kosong
 
-**Struktur dasar form POST**
+### Cara 1: `isset()`
 
-```php
-<form method="POST" action="proses.php">
-    <input type="text" name="nama">
-    <button type="submit">Kirim</button>
-</form>
-```
-
-📌 `method="POST"` → wajib
-📌 `action` → file tujuan
-
-**🔧 Praktik 4 – Form POST Dasar**
-File: `form_post.php`
+Cek apakah data **ada / dikirim**
 
 ```php
-<form method="POST" action="hasil.php">
-    Nama: <input type="text" name="nama"><br><br>
-    <button type="submit">Kirim</button>
-</form>
+isset($_POST["nama"])
 ```
 
-## 5️⃣ name Attribute pada Input
+### Cara 2: empty()
 
-**Kenapa** `name` **penting**?
-
-PHP **mengambil data berdasarkan** `name`, bukan `id`.
-
-❌ Tanpa `name` → data tidak terkirim
-
-**🔧 Praktik 5 – name Attribute**
+Cek apakah data **kosong**
 
 ```php
-<input type="text" name="email">
+empty($_POST["nama"])
 ```
 
-Ambil di PHP:
-
-```php
-$email = $_POST["email"];
-```
-
-## 6️⃣ Submit Form
-
-**Apa itu submit?**
-
-Submit adalah proses **mengirim data form ke server**.
-
-📌 Bisa menggunakan:
-
-```php
-<button type="submit">Submit</button>
-```
-
-**🔧 Praktik 6 – Proses Submit**
-File: `hasil.php`
+### 🔧 isset() & empty()
 
 ```php
 <?php
-echo "Nama: " . $_POST["nama"];
+if (!isset($_POST["nama"]) || empty($_POST["nama"])) {
+    echo "Nama tidak boleh kosong";
+}
+```
+
+## 4️⃣ Validasi Email
+
+**Gunakan** `filter_var()`
+
+```php
+filter_var($email, FILTER_VALIDATE_EMAIL)
+```
+
+**🔧 Praktik 4 – Validasi Email**
+
+```php
+<?php
+$email = $_POST["email"];
+
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    echo "Format email tidak valid";
+}
+```
+
+## 5️⃣ Validasi Angka
+
+**Cek angka dengan:**
+
+- `is_numeric()`
+- Perbandingan nilai
+
+**🔧 Praktik 5 – Validasi Angka**
+
+```php
+<?php
+$umur = $_POST["umur"];
+
+if (!is_numeric($umur) || $umur <= 0) {
+    echo "Umur harus berupa angka dan lebih dari 0";
+}
+```
+
+## 6️⃣ Validasi Panjang String
+
+**Gunakan** `strlen()`
+
+```php
+strlen($password)
+```
+
+**🔧 Praktik 6 – Panjang String**
+
+```php
+<?php
+$password = $_POST["password"];
+
+if (strlen($password) < 6) {
+    echo "Password minimal 6 karakter";
+}
+```
+
+## 7️⃣ Menampilkan Pesan Error
+
+**Strategi:**
+
+- Kumpulkan error ke array
+- Tampilkan satu per satu
+
+**🔧 Praktik 7 – Pesan Error**
+
+```php
+<?php
+$errors = [];
+
+if (empty($_POST["nama"])) {
+    $errors[] = "Nama wajib diisi";
+}
+
+if (!filter_var($_POST["email"], FILTER_VALIDATE_EMAIL)) {
+    $errors[] = "Email tidak valid";
+}
+
+if (!empty($errors)) {
+    foreach ($errors as $error) {
+        echo $error . "<br>";
+    }
+}
 ```
 
 ## 🧪 Praktik
 
-### ✅ 1 – Form Login Sederhana
+### ✅ 1 – Validasi Form Pendaftaran
 
-📁 File: `login.php`
+📁 `form.html`
 
 ```php
-<form method="POST" action="login_proses.php">
-    Username: <input type="text" name="username"><br><br>
+<form method="POST" action="proses.php">
+    Nama: <input type="text" name="nama"><br><br>
+    Email: <input type="text" name="email"><br><br>
+    Umur: <input type="number" name="umur"><br><br>
     Password: <input type="password" name="password"><br><br>
-    <button type="submit">Login</button>
+    <button type="submit">Daftar</button>
 </form>
 ```
 
-📁 File: `login_proses.php`
+📁 `proses.php`
 
 ```php
 <?php
-$username = $_POST["username"];
-$password = $_POST["password"];
+$errors = [];
 
-if ($username == "admin" && $password == "123") {
-    echo "Login berhasil";
+if (empty($_POST["nama"])) {
+    $errors[] = "Nama tidak boleh kosong";
+}
+
+if (!filter_var($_POST["email"], FILTER_VALIDATE_EMAIL)) {
+    $errors[] = "Email tidak valid";
+}
+
+if (!is_numeric($_POST["umur"]) || $_POST["umur"] <= 0) {
+    $errors[] = "Umur tidak valid";
+}
+
+if (strlen($_POST["password"]) < 6) {
+    $errors[] = "Password minimal 6 karakter";
+}
+
+if (empty($errors)) {
+    echo "Pendaftaran berhasil";
 } else {
-    echo "Login gagal";
+    foreach ($errors as $error) {
+        echo $error . "<br>";
+    }
 }
 ```
 
-📌 Output:
+## 🎯 Tugas Mandiri
 
-```txt
-Login berhasil
-```
+- Validasi form login (username & password)
+  Form login dengan validasi username & password.
 
-### ✅ 2 – Form Input Biodata
+  **🔎 Contoh Output di Browser**
 
-📁 File: `biodata.php`
+  **Jika data benar:**
 
-```php
-<form method="POST" action="biodata_proses.php">
-    Nama: <input type="text" name="nama"><br><br>
-    Umur: <input type="number" name="umur"><br><br>
-    Jurusan: <input type="text" name="jurusan"><br><br>
-    <button type="submit">Simpan</button>
-</form>
-```
+  ```txt
+  Login berhasil
+  Selamat datang, andi
+  ```
 
-📁 File: `biodata_proses.php`
+  **Jika username kosong:**
 
-```php
-<?php
-echo "Biodata Mahasiswa<br>";
-echo "Nama: " . $_POST["nama"] . "<br>";
-echo "Umur: " . $_POST["umur"] . "<br>";
-echo "Jurusan: " . $_POST["jurusan"];
-```
+  ```txt
+  Username tidak boleh kosong
+  ```
 
-📌 Output:
+  **Jika password kurang dari 6 karakter:**
 
-```txt
-Biodata Mahasiswa
-Nama: Andi
-Umur: 22
-Jurusan: Teknik Informatika
-```
+  ```txt
+  Password minimal 6 karakter
+  ```
 
-## 🎯 Tugas
+  **Jika username & password kosong:**
 
-1. Form login dengan validasi sederhana
-   Mahasiswa membuat form login menggunakan POST dan validasi sederhana.
+  ```txt
+  Username tidak boleh kosong
+  Password tidak boleh kosong
+  ```
 
-   **🔎 Contoh Output di Browser**
-   **Jika username & password benar:**
+- Validasi form pendaftaran lengkap
 
-   ```txt
-   Login berhasil
-   Selamat datang, admin
-   ```
+  Validasi nama, email, umur, dan password.
 
-   **Jika username atau password salah:**
+  **🔎 Contoh Output di Browser**
 
-   ```txt
-   Login gagal
-   Username atau password salah
-   ```
+  **Jika semua data valid:**
 
-   **Jika form dikirim kosong:**
+  ```txt
+  Pendaftaran berhasil
+  Akun berhasil dibuat
+  ```
 
-   ```txt
-   Username dan password wajib diisi
-   ```
+  **Jika email & umur tidak valid:**
 
-2. Form pendaftaran mahasiswa
-   Mahasiswa membuat form POST untuk pendaftaran mahasiswa.
+  ```txt
+  Email tidak valid
+  Umur harus berupa angka dan lebih dari 0
+  ```
 
-   **🔎 Contoh Output di Browser**
-   Pendaftaran Berhasil
+  **Jika banyak error sekaligus:**
 
-   ***
+  ```txt
+  Nama tidak boleh kosong
+  Email tidak valid
+  Password minimal 6 karakter
+  ```
 
-   Nama : Andi Saputra
-   NIM : 202201001
-   Jurusan : Teknik Informatika
-   Email : andi@email.com
+- Buat pesan error lebih rapi (list)
 
-   📌 Catatan:
+  Menampilkan error dalam bentuk daftar.
 
-   - Urutan tampilan boleh berbeda
-   - Data boleh disesuaikan
+  **🔎 Contoh Output di Browser**
 
-3. Cek data kosong dengan isset() atau empty()
-   Program mengecek apakah semua input telah diisi.
+  ```txt
+  Terjadi kesalahan:
+  - Nama tidak boleh kosong
+  - Email tidak valid
+  - Password minimal 6 karakter
+  ```
 
-   **🔎 Contoh Output di Browser**
-   **Jika semua data diisi:**
+  📌 Versi HTML:
 
-   ```txt
-   Data berhasil disimpan
-   ```
-
-   **Jika ada data kosong:**
-
-   ```txt
-   Form belum lengkap, silakan lengkapi semua data
-   ```
+  ```html
+  <ul>
+    <li>Nama tidak boleh kosong</li>
+    <li>Email tidak valid</li>
+    <li>Password minimal 6 karakter</li>
+  </ul>
+  ```
