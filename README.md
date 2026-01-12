@@ -1,300 +1,257 @@
-# 📘 Modul 6 – PHP $\_GET
+# 1️⃣ Pengertian Method POST
 
-**🎯 Tujuan Pembelajaran**
-Setelah modul ini, mahasiswa mampu:
+**Apa itu POST?**
+**POST** adalah method HTTP untuk **mengirim data melalui body request**, bukan lewat URL.
 
-- Memahami apa itu method GET
-- Menjelaskan cara kerja query string
-- Mengambil dan menampilkan data dari URL
-- Membuat form GET sederhana
-- Memahami kelebihan, kekurangan, dan keamanan dasar GET
+📌 Ciri utama POST:
 
-## 1️⃣ Pengertian Method GET
+- Data tidak terlihat di URL
+- Lebih aman daripada GET
+- Cocok untuk:
+  - Login
+  - Registrasi
+  - Input data
 
-**Apa itu GET?**
-**GET** adalah method HTTP yang digunakan untuk **mengirim data melalui URL**.
+**🔧 Analogi**
 
-📌 Ciri utama GET:
+- GET → kirim data lewat alamat (URL)
+- POST → kirim data lewat amplop tertutup
 
-- Data **terlihat di URL**
-- Biasanya dipakai untuk:
-  - Pencarian
-  - Filter
-  - Navigasi data
+## 2️⃣ Perbedaan GET vs POST
 
-**Contoh URL dengan GET:**
+| GET              | POST             |
+| ---------------- | ---------------- |
+| Data di URL      | Data tersembunyi |
+| Bisa di-bookmark | Tidak bisa       |
+| Kurang aman      | Lebih aman       |
+| Data terbatas    | Data lebih besar |
 
-```txt
-http://localhost/proses.php?nama=Andi&umur=22
-```
+**🔧 Perbandingan**
+Perhatikan URL:
 
-📌 `nama` dan `umur` adalah **data yang dikirim**
+- GET → `login.php?user=andi`
+- POST → login.php (tanpa data di URL)
 
-**🔧 Praktik 1 – Mengenali GET**
-Buka browser dan ketik:
+## 3️⃣ Struktur $\_POST
 
-```txt
-http://localhost/test.php?pesan=HaloPHP
-```
+**Apa itu** `$_POST`?
+`$_POST` adalah **array associative bawaan PHP** yang menyimpan data dari form POST.
 
-## 2️⃣ Cara Kerja Query String
-
-**Apa itu Query String?**
-Bagian URL yang berisi data, dimulai dengan tanda `?`
 **Struktur:**
 
-```txt
-?key=value&key2=value2
-```
-
-Contoh:
-
-```txt
-?nama=Andi&umur=22
-```
-
-📌 Penjelasan:
-
-- `?` → awal query string
-- `&` → pemisah data
-- `=` → pasangan key & value
-
-**🔧 Praktik 2 – Membaca Query String**
-URL:
-
-```txt
-http://localhost/data.php?produk=Laptop&harga=8000000
-```
-
-## 3️⃣ Struktur `$\_GET`
-
-**Apa itu** `$\_GET`?
-`$\_GET` adalah **array associative bawaan PHP**
-Digunakan untuk mengambil data dari URL (GET).
-
-**Bentuk:**
-
 ```php
-$_GET["key"]
+$_POST["name_input"]
 ```
 
-**🔧 Praktik 3 – Struktur $\_GET**
-File: `get.php`
+**🔧 Praktik 3 – Melihat Isi $\_POST**
+File: `cek_post.php`
 
 ```php
 <?php
-var_dump($_GET);
+var_dump($_POST);
 ```
 
-Buka:
+📌 Saat form belum disubmit:
 
 ```txt
-http://localhost/get.php?nama=Andi&umur=22
+array(0) { }
 ```
 
-📌 Output:
+📌 Setelah submit:
 
-```php
+```txt
 array(2) {
-  ["nama"]=> string(4) "Andi"
-  ["umur"]=> string(2) "22"
+  ["username"]=> string(4) "andi"
+  ["password"]=> string(6) "rahasia"
 }
 ```
 
-## 4️⃣ Mengambil Data dari URL
+## 4️⃣ Form POST
 
-Cara mengambil satu data:
-
-```php
-$nama = $_GET["nama"];
-```
-
-**🔧 Praktik 4 – Ambil Data**
-File: `proses.php`
+**Struktur dasar form POST**
 
 ```php
-<?php
-$nama = $_GET["nama"];
-$umur = $_GET["umur"];
-
-echo "Nama: $nama <br>";
-echo "Umur: $umur tahun";
-```
-
-Buka URL:
-
-```txt
-http://localhost/proses.php?nama=Budi&umur=22
-```
-
-📌 Output:
-
-```txt
-Nama: Budi
-Umur: 22 tahun
-```
-
-## 5️⃣ Kelebihan & Kekurangan GET
-
-**✅ Kelebihan GET**
-
-- Mudah digunakan
-- Bisa di-bookmark
-- Cocok untuk pencarian
-
-**❌ Kekurangan GET**
-
-- Data terlihat di URL
-- Tidak cocok untuk data sensitif
-- Panjang data terbatas
-
-Contoh data **tidak boleh** pakai GET:
-
-- Password
-- PIN
-- Data pribadi sensitif
-
-## 6️⃣ Keamanan Dasar GET
-
-**Masalah umum:**
-
-- Data bisa diubah manual dari URL
-- Error jika key tidak ada
-
-**Solusi dasar:**
-Gunakan `isset()` untuk cek data
-
-**🔧 Praktik 6 – Keamanan Dasar**
-
-```php
-<?php
-if (isset($_GET["nama"])) {
-    echo "Halo, " . $_GET["nama"];
-} else {
-    echo "Data nama tidak ditemukan";
-}
-```
-
-## 🧪 Praktik
-
-### ✅ 1 – Form GET Sederhana
-
-File: `form_get.php`
-
-```php
-<form method="GET" action="hasil.php">
-    Nama: <input type="text" name="nama"><br><br>
-    Umur: <input type="number" name="umur"><br><br>
+<form method="POST" action="proses.php">
+    <input type="text" name="nama">
     <button type="submit">Kirim</button>
 </form>
 ```
 
+📌 `method="POST"` → wajib
+📌 `action` → file tujuan
+
+**🔧 Praktik 4 – Form POST Dasar**
+File: `form_post.php`
+
+```php
+<form method="POST" action="hasil.php">
+    Nama: <input type="text" name="nama"><br><br>
+    <button type="submit">Kirim</button>
+</form>
+```
+
+## 5️⃣ name Attribute pada Input
+
+**Kenapa** `name` **penting**?
+
+PHP **mengambil data berdasarkan** `name`, bukan `id`.
+
+❌ Tanpa `name` → data tidak terkirim
+
+**🔧 Praktik 5 – name Attribute**
+
+```php
+<input type="text" name="email">
+```
+
+Ambil di PHP:
+
+```php
+$email = $_POST["email"];
+```
+
+## 6️⃣ Submit Form
+
+**Apa itu submit?**
+
+Submit adalah proses **mengirim data form ke server**.
+
+📌 Bisa menggunakan:
+
+```php
+<button type="submit">Submit</button>
+```
+
+**🔧 Praktik 6 – Proses Submit**
 File: `hasil.php`
 
 ```php
 <?php
-echo "Nama: " . $_GET["nama"] . "<br>";
-echo "Umur: " . $_GET["umur"] . " tahun";
+echo "Nama: " . $_POST["nama"];
 ```
 
-📌 Output:
+## 🧪 Praktik
 
-```txt
-Nama: Andi
-Umur: 22 tahun
+### ✅ 1 – Form Login Sederhana
+
+📁 File: `login.php`
+
+```php
+<form method="POST" action="login_proses.php">
+    Username: <input type="text" name="username"><br><br>
+    Password: <input type="password" name="password"><br><br>
+    <button type="submit">Login</button>
+</form>
 ```
 
-📌 Perhatikan URL:
-
-```txt
-hasil.php?nama=Andi&umur=22
-```
-
-### ✅ 2 – Menampilkan Data dari URL
-
-File: `profil.php`
+📁 File: `login_proses.php`
 
 ```php
 <?php
-if (isset($_GET["user"])) {
-    echo "Profil User: " . $_GET["user"];
+$username = $_POST["username"];
+$password = $_POST["password"];
+
+if ($username == "admin" && $password == "123") {
+    echo "Login berhasil";
 } else {
-    echo "User tidak ditemukan";
+    echo "Login gagal";
 }
-```
-
-Buka:
-
-```txt
-http://localhost/profil.php?user=admin
 ```
 
 📌 Output:
 
 ```txt
-Profil User: admin
+Login berhasil
 ```
 
-## 🎯 Tugas Mandiri
+### ✅ 2 – Form Input Biodata
 
-1. Form GET pencarian mahasiswa (nama & jurusan)
-   Mahasiswa membuat form GET untuk mencari data mahasiswa berdasarkan **nama & jurusan**.
+📁 File: `biodata.php`
 
-   🔎 Contoh Output di Browser
+```php
+<form method="POST" action="biodata_proses.php">
+    Nama: <input type="text" name="nama"><br><br>
+    Umur: <input type="number" name="umur"><br><br>
+    Jurusan: <input type="text" name="jurusan"><br><br>
+    <button type="submit">Simpan</button>
+</form>
+```
+
+📁 File: `biodata_proses.php`
+
+```php
+<?php
+echo "Biodata Mahasiswa<br>";
+echo "Nama: " . $_POST["nama"] . "<br>";
+echo "Umur: " . $_POST["umur"] . "<br>";
+echo "Jurusan: " . $_POST["jurusan"];
+```
+
+📌 Output:
+
+```txt
+Biodata Mahasiswa
+Nama: Andi
+Umur: 22
+Jurusan: Teknik Informatika
+```
+
+## 🎯 Tugas
+
+1. Form login dengan validasi sederhana
+   Mahasiswa membuat form login menggunakan POST dan validasi sederhana.
+
+   **🔎 Contoh Output di Browser**
+   **Jika username & password benar:**
 
    ```txt
-   Hasil Pencarian Mahasiswa
-   Nama : Andi
+   Login berhasil
+   Selamat datang, admin
+   ```
+
+   **Jika username atau password salah:**
+
+   ```txt
+   Login gagal
+   Username atau password salah
+   ```
+
+   **Jika form dikirim kosong:**
+
+   ```txt
+   Username dan password wajib diisi
+   ```
+
+2. Form pendaftaran mahasiswa
+   Mahasiswa membuat form POST untuk pendaftaran mahasiswa.
+
+   **🔎 Contoh Output di Browser**
+   Pendaftaran Berhasil
+
+   ***
+
+   Nama : Andi Saputra
+   NIM : 202201001
    Jurusan : Teknik Informatika
-   ```
-
-   📌 Contoh URL:
-
-   ```txt
-   hasil.php?nama=Andi&jurusan=Teknik+Informatika
-   ```
+   Email : andi@email.com
 
    📌 Catatan:
 
-   - Tampilan boleh menggunakan `<br>` atau HTML lain
-   - Data boleh berbeda
+   - Urutan tampilan boleh berbeda
+   - Data boleh disesuaikan
 
-2. Menampilkan pesan sambutan dari URL
-   Program menampilkan pesan berdasarkan parameter di URL.
+3. Cek data kosong dengan isset() atau empty()
+   Program mengecek apakah semua input telah diisi.
 
-   🔎 Contoh Output di Browser
+   **🔎 Contoh Output di Browser**
+   **Jika semua data diisi:**
 
    ```txt
-   Selamat datang, Andi!
+   Data berhasil disimpan
    ```
 
-   📌 Contoh URL:
+   **Jika ada data kosong:**
 
    ```txt
-   sambutan.php?nama=Andi
-   ```
-
-   📌 Contoh jika parameter tidak ada:
-
-   ```txt
-   Halo, Pengunjung!
-   ```
-
-3. Cek data kosong dengan `isset()`
-   Program mengecek apakah data dikirim atau tidak.
-
-   🔎 Contoh Output di Browser
-
-   **Jika data lengkap:**
-
-   ```txt
-   Data diterima:
-   Nama : Budi
-   Umur : 22
-   ```
-
-   **Jika salah satu data tidak ada**:
-
-   ```txt
-   Data belum lengkap
+   Form belum lengkap, silakan lengkapi semua data
    ```
