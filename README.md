@@ -1,296 +1,348 @@
-# 📘 Modul 8 – Validasi Input PHP
+# 📘 Modul 9 – Struktur File PHP
 
 **🎯 Tujuan Pembelajaran**
 Setelah modul ini, mahasiswa mampu:
 
-- Menjelaskan pentingnya validasi input
-- Melakukan validasi sisi server (PHP)
-- Mengecek input kosong & format data
-- Menampilkan pesan error dengan rapi
-- Mencegah kesalahan input dasar
+- Menyusun struktur folder PHP yang rapi
+- Memisahkan **logic (PHP)** dan **tampilan (HTML)**
+- Menggunakan `include`, `require`, dan variannya
+- Membuat file yang bisa dipakai ulang (reusable)
+- Mengikuti best practice penamaan file
+- Membuat **header–footer terpisah** dan **file koneksi**
 
-## 1️⃣ Kenapa Validasi Input Itu Penting?
+## 1️⃣ Struktur Folder PHP Sederhana
 
-**Masalah tanpa validasi:**
+**Kenapa struktur folder itu penting?**
 
-- ❌ Data kosong
-- ❌ Format salah (email bukan email)
-- ❌ Data tidak logis (umur negatif)
-- ❌ Potensi celah keamanan
+Tanpa struktur:
 
-**📌 Validasi = gerbang keamanan & kualitas data**
+- File berantakan
+- Sulit dikembangkan
+- Sulit dikerjakan tim
 
-**🔧 Contoh Masalah**
-Form dikirim tanpa nama:
+Dengan struktur:
+
+- Mudah dipahami
+- Mudah dirawat
+- Lebih profesional
+
+**Contoh Struktur Sederhana**
+
+- project-php/
+  - index.php
+  - config/
+    - database.php
+  - includes/
+    - header.php
+    - footer.php
+  - pages/
+    - home.php
+
+**🔧 Praktik 1 – Membuat Folder**
+Buat folder:
+
+- `config`
+- `includes`
+- `pages`
+
+## 2️⃣ Pemisahan Logic & Tampilan
+
+**Konsep**
+
+- Logic → PHP (proses, perhitungan, validasi)
+- Tampilan → HTML (layout, teks)
+
+📌 Tujuan:
+
+- HTML tidak “kotor” oleh logic PHP
+
+**❌ Contoh Tidak Rapi**
+
+```php
+<?php
+echo "<h1>Halo</h1>";
+echo "<p>Selamat datang</p>";
+```
+
+**✅ Contoh Lebih Rapi**
+
+`logic.php`
+
+```php
+<?php
+$judul = "Beranda";
+```
+
+`home.php`
+
+```php
+<h1><?= $judul ?></h1>
+<p>Selamat datang</p>
+```
+
+**🔧 Praktik 2 – Pisahkan Logic & View**
+
+- Logic → `index.php`
+- View → `pages/home.php`
+
+## 3️⃣ include
+
+**Konsep**
+
+`include` digunakan untuk **menyisipkan file PHP lain**.
+
+📌 Jika file tidak ditemukan:
+
+- Program **tetap berjalan**
+- Hanya muncul warning
+
+**🔧 Praktik 3 – include**
+
+```php
+<?php
+include "includes/header.php";
+echo "<p>Isi halaman</p>";
+include "includes/footer.php";
+```
+
+## 4️⃣ require
+
+**Konsep**
+
+Mirip `include`, tapi:
+
+- Jika file tidak ada → **program berhenti (fatal error)**
+
+📌 Cocok untuk file **WAJIB** (koneksi, config)
+
+**🔧 Praktik 4 – require**
+
+```php
+<?php
+require "config/database.php";
+```
+
+## 5️⃣ include_once vs require_once
+
+**Masalah umum:**
+
+File ter-load **lebih dari sekali**
+
+**Solusi:**
+
+- `include_once`
+- `require_once`
+
+📌 File hanya dimuat **1 kali saja**
+
+**🔧 Praktik 5 – once**
+
+```php
+<?php
+require_once "config/database.php";
+require_once "config/database.php"; // tidak dijalankan dua kali
+```
+
+## 6️⃣ Konsep Reusable File
+
+**Apa itu reusable?**
+
+File yang:
+
+- Ditulis sekali
+- Dipakai di banyak halaman
+
+**Contoh reusable:**
+
+- `header.php`
+- `footer.php`
+- `database.php`
+
+**🔧 Praktik 6 – Reusable**
+Gunakan `header.php` di:
+
+- `index.php`
+- `pages/home.php`
+- `pages/profile.php`
+
+## 7️⃣ Best Practice Penamaan File
+
+**Aturan yang disarankan:**
+
+- ✔ Huruf kecil
+- ✔ Gunakan underscore \_
+- ✔ Nama deskriptif
+
+**Contoh Baik:**
 
 ```txt
-Nama:
-Email:
-Umur:
+header.php
+footer.php
+database.php
+user_profile.php
 ```
 
-➡️ Data tidak berguna ❌
+**Contoh Buruk ❌:**
 
-## 2️⃣ Validasi Sisi Server
-
-**Kenapa server-side?**
-
-- Validasi client (HTML) **bisa dilewati**
-- PHP **wajib mengecek ulang**
-
-**📌 Aturan emas:**
-
-- Jangan pernah percaya data dari user
-
-**🔧 Validasi di PHP**
-
-```php
-<?php
-$nama = $_POST["nama"];
-
-if ($nama == "") {
-    echo "Nama wajib diisi";
-}
-```
-
-## 3️⃣ Cek Input Kosong
-
-### Cara 1: `isset()`
-
-Cek apakah data **ada / dikirim**
-
-```php
-isset($_POST["nama"])
-```
-
-### Cara 2: empty()
-
-Cek apakah data **kosong**
-
-```php
-empty($_POST["nama"])
-```
-
-### 🔧 isset() & empty()
-
-```php
-<?php
-if (!isset($_POST["nama"]) || empty($_POST["nama"])) {
-    echo "Nama tidak boleh kosong";
-}
-```
-
-## 4️⃣ Validasi Email
-
-**Gunakan** `filter_var()`
-
-```php
-filter_var($email, FILTER_VALIDATE_EMAIL)
-```
-
-**🔧 Praktik 4 – Validasi Email**
-
-```php
-<?php
-$email = $_POST["email"];
-
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    echo "Format email tidak valid";
-}
-```
-
-## 5️⃣ Validasi Angka
-
-**Cek angka dengan:**
-
-- `is_numeric()`
-- Perbandingan nilai
-
-**🔧 Praktik 5 – Validasi Angka**
-
-```php
-<?php
-$umur = $_POST["umur"];
-
-if (!is_numeric($umur) || $umur <= 0) {
-    echo "Umur harus berupa angka dan lebih dari 0";
-}
-```
-
-## 6️⃣ Validasi Panjang String
-
-**Gunakan** `strlen()`
-
-```php
-strlen($password)
-```
-
-**🔧 Praktik 6 – Panjang String**
-
-```php
-<?php
-$password = $_POST["password"];
-
-if (strlen($password) < 6) {
-    echo "Password minimal 6 karakter";
-}
-```
-
-## 7️⃣ Menampilkan Pesan Error
-
-**Strategi:**
-
-- Kumpulkan error ke array
-- Tampilkan satu per satu
-
-**🔧 Praktik 7 – Pesan Error**
-
-```php
-<?php
-$errors = [];
-
-if (empty($_POST["nama"])) {
-    $errors[] = "Nama wajib diisi";
-}
-
-if (!filter_var($_POST["email"], FILTER_VALIDATE_EMAIL)) {
-    $errors[] = "Email tidak valid";
-}
-
-if (!empty($errors)) {
-    foreach ($errors as $error) {
-        echo $error . "<br>";
-    }
-}
+```txt
+HeaderPHP.php
+file1.php
+test123.php
 ```
 
 ## 🧪 Praktik
 
-### ✅ 1 – Validasi Form Pendaftaran
+### ✅ 1 – Header & Footer Terpisah
 
-📁 `form.html`
+📁 `includes/header.php`
 
 ```php
-<form method="POST" action="proses.php">
-    Nama: <input type="text" name="nama"><br><br>
-    Email: <input type="text" name="email"><br><br>
-    Umur: <input type="number" name="umur"><br><br>
-    Password: <input type="password" name="password"><br><br>
-    <button type="submit">Daftar</button>
-</form>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Website PHP</title>
+</head>
+<body>
+<h1>My Website</h1>
+<hr>
 ```
 
-📁 `proses.php`
+📁 `includes/footer.php`
+
+```php
+<hr>
+<p>&copy; 2026 - Belajar PHP</p>
+</body>
+</html>
+```
+
+📁 `index.php`
 
 ```php
 <?php
-$errors = [];
+include "includes/header.php";
+?>
 
-if (empty($_POST["nama"])) {
-    $errors[] = "Nama tidak boleh kosong";
-}
+<p>Ini adalah halaman utama</p>
 
-if (!filter_var($_POST["email"], FILTER_VALIDATE_EMAIL)) {
-    $errors[] = "Email tidak valid";
-}
+<?php
+include "includes/footer.php";
+?>
+```
 
-if (!is_numeric($_POST["umur"]) || $_POST["umur"] <= 0) {
-    $errors[] = "Umur tidak valid";
-}
+**📌 Output di Browser:**
 
-if (strlen($_POST["password"]) < 6) {
-    $errors[] = "Password minimal 6 karakter";
-}
+```txt
+My Website
+-----------------
+Ini adalah halaman utama
+-----------------
+© 2026 - Belajar PHP
+```
 
-if (empty($errors)) {
-    echo "Pendaftaran berhasil";
-} else {
-    foreach ($errors as $error) {
-        echo $error . "<br>";
-    }
+### ✅ 2 – File Koneksi Sederhana
+
+📁 `config/database.php`
+
+```php
+<?php
+$host = "localhost";
+$user = "root";
+$pass = "";
+$db   = "db_latihan";
+
+$conn = mysqli_connect($host, $user, $pass, $db);
+
+if (!$conn) {
+    die("Koneksi database gagal");
 }
+```
+
+📁 `cek_koneksi.php`
+
+```php
+<?php
+require_once "config/database.php";
+echo "Koneksi berhasil";
+```
+
+**📌 Output:**
+
+```txt
+Koneksi berhasil
 ```
 
 ## 🎯 Tugas Mandiri
 
-- Validasi form login (username & password)
-  Form login dengan validasi username & password.
+- Buat struktur folder project PHP sendiri
 
-  **🔎 Contoh Output di Browser**
+  Mahasiswa membuat struktur folder PHP sederhana.
 
-  **Jika data benar:**
+  **🔎 Contoh Struktur Folder (yang dinilai)**
 
-  ```txt
-  Login berhasil
-  Selamat datang, andi
-  ```
+  - project-php/
+  - index.php
+  - about.php
+  - config/
+    - config.php
+  - includes/
+    - header.php
+    - footer.php
 
-  **Jika username kosong:**
+  📌 Catatan:
 
-  ```txt
-  Username tidak boleh kosong
-  ```
+  - Nama folder/file **boleh berbeda**
+  - Yang penting **terstruktur & rapi**
 
-  **Jika password kurang dari 6 karakter:**
+- Gunakan header & footer di minimal 2 halaman
+  Header dan footer digunakan ulang di beberapa halaman.
 
-  ```txt
-  Password minimal 6 karakter
-  ```
-
-  **Jika username & password kosong:**
-
-  ```txt
-  Username tidak boleh kosong
-  Password tidak boleh kosong
-  ```
-
-- Validasi form pendaftaran lengkap
-
-  Validasi nama, email, umur, dan password.
-
-  **🔎 Contoh Output di Browser**
-
-  **Jika semua data valid:**
+  **🔎 Contoh Output** `index.php`
 
   ```txt
-  Pendaftaran berhasil
-  Akun berhasil dibuat
+  My Website
+  -------------------------
+  Ini adalah halaman Home
+  -------------------------
+  © 2026 - Website PHP
   ```
 
-  **Jika email & umur tidak valid:**
+  **🔎 Contoh Output** `about.php`
 
   ```txt
-  Email tidak valid
-  Umur harus berupa angka dan lebih dari 0
+  My Website
+  -------------------------
+  Ini adalah halaman About
+  Website ini dibuat dengan PHP
+  -------------------------
+  © 2026 - Website PHP
   ```
 
-  **Jika banyak error sekaligus:**
+  📌 Catatan:
+
+  - Header & footer **harus sama**
+  - Isi halaman **boleh berbeda**
+
+- Buat file config sederhana (bebas isinya)
+
+  Mahasiswa membuat file config yang di-require.
+
+  **🔎 Contoh Output Berhasil**
 
   ```txt
-  Nama tidak boleh kosong
-  Email tidak valid
-  Password minimal 6 karakter
+  Config berhasil dimuat
   ```
 
-- Buat pesan error lebih rapi (list)
-
-  Menampilkan error dalam bentuk daftar.
-
-  **🔎 Contoh Output di Browser**
+  atau:
 
   ```txt
-  Terjadi kesalahan:
-  - Nama tidak boleh kosong
-  - Email tidak valid
-  - Password minimal 6 karakter
+  Koneksi database berhasil
   ```
 
-  📌 Versi HTML:
+  **🔎 Contoh Output Jika File Tidak Ditemukan (require)**
 
-  ```html
-  <ul>
-    <li>Nama tidak boleh kosong</li>
-    <li>Email tidak valid</li>
-    <li>Password minimal 6 karakter</li>
-  </ul>
+  ```txt
+  Fatal error: require(): Failed opening required 'config/config.php'
   ```
+
+  📌 Ini **normal & justru menunjukkan require bekerja**
